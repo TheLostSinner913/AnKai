@@ -1,0 +1,73 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: ankai-approval-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${ANKAI_DB_URL:jdbc:mysql://127.0.0.1:3306/ankai_db?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8}
+    username: ${ANKAI_DB_USERNAME:ankai}
+    password: ${ANKAI_DB_PASSWORD:ankai}
+  data:
+    redis:
+      host: ${ANKAI_REDIS_HOST:127.0.0.1}
+      port: ${ANKAI_REDIS_PORT:6379}
+      password: ${ANKAI_REDIS_PASSWORD:}
+      database: ${ANKAI_REDIS_DATABASE:0}
+      timeout: 5s
+      lettuce:
+        pool:
+          enabled: true
+          max-active: 16
+          max-idle: 8
+          min-idle: 0
+          max-wait: 3s
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 200MB
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: assign_id
+      logic-delete-field: delFlag
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 604800
+  active-timeout: -1
+  is-log: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+ankai:
+  auth:
+    allow-register: false
+  review:
+    file-root: ${ANKAI_REVIEW_FILE_ROOT:/opt/标准化评审}
+  default-admin:
+    username: admin
+    password: ${ANKAI_DEFAULT_ADMIN_PASSWORD:admin123321}
+    full-permission: true
+
+logging:
+  level:
+    root: info
+    com.ankai.approval: debug

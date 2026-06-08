@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+*.tsbuildinfo
+.vite-local.log
+
+# Backend build output
+backend/**/target/
+
+# Logs and runtime files
+*.log
+*.err.log
+logs/
+
+# Local browser/test profiles
+.chrome-mobile-check/
+.chrome-test-profile/
+.playwright-mcp/
+
+# Local IDE metadata
+.vscode/
+.kiro/
+.idea/
+backend/.idea/
+
+# Deployment scratch files
+ankai_web_*.tar.gz
+ankai-admin-*.jar
+deploy-ankai-*.sh
+check-ankai.sh
+
+# Local generated static prototypes and screenshots
+detail.html
+step1.html
+step2.html
+step3.html
+step4.html
+stitch-*.html
+mobile-step1.png
+portal-home.png
+review-step1.png
+metrics.txt
+
+# Local-only change log may contain deployment host details.
+开发文档.md
